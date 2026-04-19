@@ -1,0 +1,26 @@
+
+    <div class="col-sm-6">
+        <div class="form-group">
+            <label for="">toItems</label>
+            <input type="text" class="form-control" #todocontrol >
+            <button class="btn btn-primary" (click)="onaddtodos()">add todo</button>
+        </div>
+        
+    </div>
+    <div class="col-sm-6">
+        <ul class="list-group" *ngIf="todoArr.length >0; else notodos">
+            <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of todoArr trackby : trackbyfun">
+
+                <span>{{todo.todoItem}}</span>
+                <div>
+                    <button class="btn btn-primary">edit</button>
+                    <button class="btn btn-danger">Delete</button>
+
+                </div>
+
+            </li>
+        </ul>
+         <ng-template #notodos>
+            <p class="alert alert-info">pls inter the Todo items !!!</p>
+         </ng-template>
+    </div>

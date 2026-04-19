@@ -1,0 +1,26 @@
+<div class="row">
+    <div class="col-sm-6">
+       <div class="form-group">
+        <label for="todoitems">todoItems</label>
+        <input type="text" class="form-control" #todocontrol>
+        <button *ngIf="!iseditMode" class="btn btn-primary" (click)="onaddtodo()">add todo</button>
+        <button *ngIf="iseditMode" class="btn btn-primary" (click)="onupdatebtn()">Update todo</button>
+    </div>
+</div>
+
+    <div class="col-sm-6">
+        <ul class="list-group" *ngIf="todoArr.length >0 else notodos">
+            <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of todoArr trackBy:trackByfun">
+              <span class="bg-primary">{{todo.todoItem}}</span>
+              <div>
+                <button class="btn btn-primary " (click)="onedttodo(todo)">edit</button>
+                <button class="btn btn-danger " (click)="ondeletebtn(todo.todoId)">Delete</button>
+              </div>
+            </li>
+        </ul>
+<ng-template #notodos>
+    <p class="alert alert-info">pls enter valid name and id !!!</p>
+</ng-template>
+    </div>
+
+</div>
